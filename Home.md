@@ -20,6 +20,8 @@ Here we have two goals : verify again that the new code don't break the tests (s
 This is the production deployment stage of our CI/CD pipeline, in other word this is the part that ships the app in production. On top of doing the unit tests like the previous jobs, it builds and push the finale Docker image tagged with the actual software version number retrieved from the version.txt file.
 ## Database setup
 
+
+
 ## Monitoring & scaling instructions and setup
 
 ## Onboarding guide
