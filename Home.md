@@ -5,6 +5,8 @@ The goal of this project is to implement a complete architecture of an app deplo
 
 Our project is separated into three different branches (main, dev, test), each one representing a distinct namespace (production, developpement and testing respectively). Each time a code is pushed on any of the branches, a specific job will run.
 
+The pipeline is triggered using Github Actions, and every pipeline instructions is written in a single cicd.yml file.
+
 ### Developpement branch
 
 When code is pushed onto "Dev", the goal here is to make sure that the new code doesn't break, so only the unit tests are ran.
