@@ -3,6 +3,22 @@ The goal of this project is to implement a complete architecture of an app deplo
 
 ## CI/CD pipeline
 
+Our project is separated into three different branches (main, dev, test), each one representing a distinct namespace (production, developpement and testing respectively). Each time a code is pushed on any of the branches, a specific job will run.
 
+### Developpement branch
 
+When code is pushed onto "Dev", the goal here is to make sure that the new code doesn't break, so only the unit tests are ran.
+
+### Test branch
+
+Here we have two goals : verify again that the new code don't break the tests (so we run the unit tests again), and we build a new Docker image tagged with a timestamp for traceability, that is pushed to DockerHub. This way, when the test branch is updated, a new testing image can be deployed automatically.
+
+### Production branch
+
+This is the production deployment stage of our CI/CD pipeline, in other word this is the part that ships the app in production. On top of doing the unit tests like the previous jobs, it builds and push the finale Docker image tagged with the actual software version number.
+## Database setup
+
+## Monitoring & scaling instructions and setup
+
+## Onboarding guide
 
