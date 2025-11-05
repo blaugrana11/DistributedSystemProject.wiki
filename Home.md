@@ -85,6 +85,10 @@ When the flask app replicas want to read/write in the database, they send their 
 
 Since the database is sharded, the data is distributed across multiple pods. In order to know to which pod to send the read/write requests, the POD Mongos will consult the config servers (port 27019) in order to know which is the shard to query. To be more precise, write request will always go to the primary of the replica set, while read requests can go either to the primary or the secondaries.
 
+#### Inside a shard
+
+
+
 ## Monitoring & scaling instructions and setup
 
 ## Onboarding guide
