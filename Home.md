@@ -2,6 +2,7 @@
 The goal of this project is to build a fully distributed application deployment architecture, going from the handling of the cache to the sharding of the database.
 Here is the file architecture of the project : 
 
+<pre>
 ```.
 ├── Dockerfile
 ├── README.md
@@ -51,6 +52,7 @@ Here is the file architecture of the project :
     ├── Dockerfile
     ├── requirements.txt
     └── watcher.py```
+<pre>
 
 
 ## CI/CD pipeline
