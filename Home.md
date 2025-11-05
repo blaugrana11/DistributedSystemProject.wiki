@@ -148,5 +148,9 @@ Shard 1, shard 2 and shard 3 are what we call replica sets, and inside each repl
 
 ## Monitoring and scaling instructions and setup
 
+We can monitor the health of our application with a dashboard. The dashboard is accessible through this link : 	http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/
+
+But first, we need to generate a token in order to access the page.
+    kubectl -n kubernetes-dashboard create token admin-user
 ## Onboarding guide
 
