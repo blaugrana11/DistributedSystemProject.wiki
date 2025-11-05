@@ -199,3 +199,22 @@ On top of the overview it provides, the dashboard is also a place where we can s
 
 ## Onboarding guide
 
+This section is aimed at helping a new developper start working on the project quickly and effectvively. Create a folder clone the project inside.
+
+	git clone https://github.com/blaugrana11/DistributedSystemProject
+
+Enter then the project directory with
+
+	cd DistributedSystemProject
+
+Create a virtual environment
+
+	python -m venv venv
+	venv\Scripts\activate
+
+Install the project dependencies with
+
+	pip install -r appl/requirements.txt
+
+Now that you have everything installed, and that you are connected to the cluster, your job now is to make modifications in the dev branch, specifically in the application.py file. Once youu have made your changes, it's now time to push them on the dev branch.
+
