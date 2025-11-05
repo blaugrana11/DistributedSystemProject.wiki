@@ -366,5 +366,6 @@ Install the project dependencies with
 
 	pip install -r appl/requirements.txt
 
-Now that you have everything installed, and that you are connected to the cluster, your job now is to make modifications in the dev branch, specifically in the application.py file. Once youu have made your changes, it's now time to push them on the dev branch.
+Now that you have everything installed, and that you are connected to the cluster, your job now is to make modifications in the dev branch, specifically in the application.py file. Once you have made your changes, it's now time to push them on the dev branch.
+
 
