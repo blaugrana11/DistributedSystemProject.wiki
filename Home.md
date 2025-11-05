@@ -87,8 +87,7 @@ Since the database is sharded, the data is distributed across multiple pods. In 
 
 #### Inside a shard
 
-
-
+Shard 1, shard 2 and shard 3 are what we call replica sets, and inside each replica set are multiple MongoDB pods working together as one logical shard. Inside shard 1 for example, mongo-shard-1-0 is a single MongoDB instance with a chunk of the data stored in its own PVC (Persistent Volume Claim). The same data is replicated in mongo-shard-1-1 and mongo-shard-1-2 (hence the name _replica_ set). That's how replication is achieved. In shard 2, another chunk of the data is stored and replicated, same for shard 3.
 ## Monitoring & scaling instructions and setup
 
 ## Onboarding guide
