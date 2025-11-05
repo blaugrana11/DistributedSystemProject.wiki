@@ -53,6 +53,55 @@ Here is the file architecture of the project :
         └── watcher.py
 
 
+# Project Root
+
+**Dockerfile**  
+Defines how to build the Docker image for the Flask application.
+
+**version.txt**  
+A simple text file storing the current version number of the application. This is used in the CI/CD pipeline to push the image to Docker Hub with the corresponding version tag.
+
+## `appl` Directory
+Contains the main application file, the requirements, and a folder for unit tests.
+
+## `k8s` Directory
+Contains all Kubernetes manifests needed to deploy the application and its associated services across different environments (dev, test, prod).
+
+### `dev`
+- **namespaces.yaml**: A small manifest to create the three namespaces: dev, test, and prod.  
+- **deployment.yaml**: Deploys the Flask application pods.  
+- **clusterip-application-service.yaml**: Exposes the Flask app as a ClusterIP service.  
+
+The **dev namespace** is used for local testing or CI before pushing changes to the test environment.
+
+### `test`
+Includes the Flask app, a sharded and replicated MongoDB database, the Varnish cache, and a CronJob.  
+- `deployment.yaml` and `clusterip-application-service.yaml` serve the same purpose as in dev, but for the test namespace.  
+- **mongodb folder** contains:
+  - **mongo-configsvr.yaml**: Sets up a StatefulSet for the Config Server and its associated headless service. The headless service ensures each Config Server pod has a stable DNS, necessary for `mongos` and the shards to contact them individually.  
+  - **mongo-router.yaml**: Deploys replicas of the `mongos` routers along with the associated ClusterIP service.  
+  - **mongo-shards.yaml**: Deploys the three shards and their associated headless services. Each shard has 3 replicas.  
+- **varnish folder**:
+  - **varnish-deployment.yaml**: Deploys Varnish pods.  
+  - **varnish-service.yaml**: Creates the ClusterIP service for Varnish pods.  
+  - **varnish-configmap.yaml**: Configures Varnish cache settings.  
+- **watcher-cronjob.yaml**: Deploys a CronJob that runs a Python script (found in the `watcher` folder) at regular intervals. This script pulls the latest Docker image from Docker Hub into the test namespace.
+
+### `prod`
+Very similar to the test environment. Differences include:  
+- No watcher, as manual intervention is required to deploy the application in production.  
+- **job-dbtest-refresh.yaml**: Populates the test database with data from the production database. The approach can vary, keeping in mind that the test infrastructure is usually much less powerful than production.
+
+## `resources` Directory
+Contains manifests that define Ingresses read by the Ingress Controller. There is one Ingress per environment:  
+- `flask-ingress.yaml` for dev  
+- `flask-ingress-test.yaml` for test  
+- `flask-ingress-prod.yaml` for prod  
+
+The Ingress Controller, along with its associated services and jobs, was deployed via the command:  
+    kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.1.3/deploy/static/provider/baremetal/deploy.yaml
+This fetches the YAML from the official Ingress NGINX repository, which contains all the Kubernetes objects required to run the Ingress Controller.
+
 
 ## Overall architecture
 
