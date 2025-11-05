@@ -151,6 +151,76 @@ Deploy Shards (3 shards × 3 replicas) + Headless Services:
 	kubectl apply -f k8s/test/mongodb/mongo-shards.yaml
 
 
+
+##### 1. Initialize the Config Server Replica Set
+
+Enter a Config Server pod:
+```bash
+kubectl exec -it mongo-configsvr-0 -n test -- mongosh
+```
+
+Then execute:
+```javascript
+rs.initiate({
+  _id: "rs-config-server",
+  configsvr: true,
+  members: [
+    { _id: 0, host: "mongo-configsvr-0.mongo-configsvr.test.svc.cluster.local:27019" },
+    { _id: 1, host: "mongo-configsvr-1.mongo-configsvr.test.svc.cluster.local:27019" },
+    { _id: 2, host: "mongo-configsvr-2.mongo-configsvr.test.svc.cluster.local:27019" }
+  ]
+})
+```
+
+##### 2. Initialize the Shard Replica Sets
+
+Do the same for each shard (shard1, shard2, shard3).
+
+Example for shard1:
+```bash
+kubectl exec -it mongo-shard1-0 -n test -- mongosh
+```
+
+Then:
+```javascript
+rs.initiate({
+  _id: "rs-shard-1",
+  members: [
+    { _id: 0, host: "mongo-shard1-0.mongo-shard1.test.svc.cluster.local:27018" },
+    { _id: 1, host: "mongo-shard1-1.mongo-shard1.test.svc.cluster.local:27018" },
+    { _id: 2, host: "mongo-shard1-2.mongo-shard1.test.svc.cluster.local:27018" }
+  ]
+})
+```
+
+##### 3. Connect the Shards via Mongos (the router)
+
+Enter a Mongos pod:
+```bash
+kubectl exec -it mongo-router-0 -n test -- mongosh
+```
+
+Then connect the shards:
+```javascript
+sh.addShard("rs-shard-1/mongo-shard1-0.mongo-shard1.test.svc.cluster.local:27018,mongo-shard1-1.mongo-shard1.test.svc.cluster.local:27018,mongo-shard1-2.mongo-shard1.test.svc.cluster.local:27018")
+
+sh.addShard("rs-shard-2/mongo-shard2-0.mongo-shard2.test.svc.cluster.local:27018,mongo-shard2-1.mongo-shard2.test.svc.cluster.local:27018,mongo-shard2-2.mongo-shard2.test.svc.cluster.local:27018")
+
+sh.addShard("rs-shard-3/mongo-shard3-0.mongo-shard3.test.svc.cluster.local:27018,mongo-shard3-1.mongo-shard3.test.svc.cluster.local:27018,mongo-shard3-2.mongo-shard3.test.svc.cluster.local:27018")
+```
+
+##### 4. Enable Sharding on Your Database and Collection
+
+Still in mongos:
+```javascript
+use proddb
+sh.enableSharding("proddb")
+sh.shardCollection("proddb.products", { _id: "hashed" })
+```
+
+This automatically distributes documents based on the `_id` key in a balanced way across the shards.
+
+
 #### 3.Varnish Cache:
 
 
