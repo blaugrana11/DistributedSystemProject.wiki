@@ -381,7 +381,7 @@ Then run the app locally
 
 Finally access the service using a port forward
 
-	kubectl port-forward svc/<service-name> 5000:5000 -n dev
+	kubectl port-forward svc/clusterip-application-service 5000:5000 -n dev
 
 
 
