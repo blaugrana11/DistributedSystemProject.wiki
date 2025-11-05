@@ -368,4 +368,20 @@ Install the project dependencies with
 
 Now that you have everything installed, and that you are connected to the cluster, your job now is to make modifications in the dev branch, specifically in the application.py file. Once you have made your changes, it's now time to push them on the dev branch.
 
+Then configure the local development environment
+
+	kubectl apply -f k8s/dev/namespaces.yaml
+	kubectl apply -f k8s/dev/deployment.yaml
+	kubectl apply -f k8s/dev/clusterip-application-service.yaml
+
+Then run the app locally
+
+	kubectl apply -f k8s/dev/clusterip-application-service.yaml
+
+
+Finally access the service using a port forward
+
+	kubectl port-forward svc/<service-name> 5000:5000 -n dev
+
+
 
