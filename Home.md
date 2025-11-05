@@ -1,5 +1,5 @@
 Welcome to the DistributedSystemProject wiki !
-The goal of this project is to implement a complete architecture of an app deployment, going from the handling of the cache to the sharding of the database.
+The goal of this project is to build a fully distributed application deployment architecture, going from the handling of the cache to the sharding of the database.
 
 <img width="343" height="685" alt="image" src="https://github.com/user-attachments/assets/12fbb498-8b01-4937-a435-9a9b63832f2d" />
 
