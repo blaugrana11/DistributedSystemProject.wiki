@@ -54,6 +54,12 @@ Here is the file architecture of the project :
 
 
 
+## Overall architecture
+
+<img width="1414" height="334" alt="image" src="https://github.com/user-attachments/assets/10920e44-6190-495c-a496-3dcd0b8a8a0e" />
+
+
+
 ## CI/CD pipeline
 
 Our project is separated into three different branches (main, dev, test), each one representing a distinct namespace (production, developpement and testing respectively). Each time a code is pushed on any of the branches, a specific job will run.
