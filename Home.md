@@ -50,7 +50,8 @@ Here is the file architecture of the project :
 └── watcher
     ├── Dockerfile
     ├── requirements.txt
-    └── watcher.py`
+    └── watcher.py
+.```
 
 ## CI/CD pipeline
 
