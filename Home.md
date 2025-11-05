@@ -151,6 +151,18 @@ Shard 1, shard 2 and shard 3 are what we call replica sets, and inside each repl
 We can monitor the health of our application with a dashboard. The dashboard is accessible through this link : 	http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/
 
 But first, we need to generate a token in order to access the page.
-    kubectl -n kubernetes-dashboard create token admin-user
+
+	kubectl -n kubernetes-dashboard create token admin-user
+
+And then we lauch the dashboard with
+
+	kubectl proxy
+
+Once in the dashboard, we will see something like this.
+<img width="1002" height="574" alt="image" src="https://github.com/user-attachments/assets/4f72d4e8-e906-479d-b4e9-2b33a9040fc4" />
+
+We have here a complete overview of how many elements are running, such as pods, deployments, jobs, etc... .
+
+On top of the overview it provides, the dashboard is also a place where we can scale pods in order to match the demand of our applications. For example here, we see that we can scale the amount of 
 ## Onboarding guide
 
