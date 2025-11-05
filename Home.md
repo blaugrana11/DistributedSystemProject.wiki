@@ -73,8 +73,17 @@ Here we have two goals : verify again that the new code don't break the tests (s
 This is the production deployment stage of our CI/CD pipeline, in other word this is the part that ships the app in production. On top of doing the unit tests like the previous jobs, it builds and push the finale Docker image tagged with the actual software version number retrieved from the version.txt file.
 ## Database setup
 
+The database used is MongoDB, this is what its implementation looks like.
+
 <img width="1032" height="484" alt="image" src="https://github.com/user-attachments/assets/e37cbb4c-0ff6-4282-8255-6bce7ce4e5ab" />
 
+### Service Mongos Cluster IP and POD Mongos
+
+When the flask app replicas want to read/write in the database, they send their requests directly to the Service Mongos Cluster IP (on the port 27017), which in turns load-balances the requests on the two POD Mongos (or rather forward its requests alternatively with no logic).
+
+### Config server
+
+Since the database is sharded, the data is distributed across multiple pods. In order to know to which pod to send the read/write requests, the POD Mongos will consult the config servers (port 27019) in order to know which is the shard to query. To be more precise, write request will always go to the primary of the replica set, while read requests can go either to the primary or the secondaries.
 
 ## Monitoring & scaling instructions and setup
 
