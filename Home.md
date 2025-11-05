@@ -13,7 +13,6 @@ Here is the file architecture of the project :
     │   └── tests
     │       ├── __init__.py
     │       └── test_application.py
-    ├── db
     ├── k8s
     │   ├── dev
     │   │   ├── clusterip-application-service.yaml
