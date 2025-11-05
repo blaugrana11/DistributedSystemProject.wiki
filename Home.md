@@ -117,6 +117,13 @@ Our project is separated into three different branches (main, dev, test), each o
 
 The pipeline is triggered using Github Actions, and every pipeline instructions is written in a single cicd.yml file.
 
+The following secrets are stored in the repository settings and referenced in the workflow:
+
+- **DOCKER_USERNAME**: The username of the Docker Hub account used to build and push Docker images.  
+- **DOCKER_PASSWORD**: The password or personal access token associated with the Docker Hub account, used for authentication when pushing images.
+
+These secrets allow GitHub Actions to authenticate securely with Docker Hub, enabling the pipeline to build and push images without exposing credentials in the code.
+
 ### Developpement branch
 
 When code is pushed onto "Dev", the goal here is to make sure that the new code doesn't break, so only the unit tests are ran.
