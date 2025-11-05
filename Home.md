@@ -99,7 +99,7 @@ Contains manifests that define Ingresses read by the Ingress Controller. There i
 - `flask-ingress-prod.yaml` for prod  
 
 The Ingress Controller, along with its associated services and jobs, was deployed via the command:  
-    kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.1.3/deploy/static/provider/baremetal/deploy.yaml
+    ```kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.1.3/deploy/static/provider/baremetal/deploy.yaml```
 
 
 This fetches the YAML from the official Ingress NGINX repository, which contains all the Kubernetes objects required to run the Ingress Controller.
