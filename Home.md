@@ -170,6 +170,8 @@ Once in the dashboard, we will see something like this.
 
 We have here a complete overview of how many elements are running, such as pods, deployments, jobs, etc... .
 
-On top of the overview it provides, the dashboard is also a place where we can scale pods in order to match the demand of our applications. For example here, we see that we can scale the amount of 
+On top of the overview it provides, the dashboard is also a place where we can scale pods in order to match the demand of our applications. For example here, we see that we can scale the amount of pods of our flask app. 
+<img width="1077" height="571" alt="image" src="https://github.com/user-attachments/assets/7150d1bd-281f-4eb6-828e-4ff6c6675100" />
+
 ## Onboarding guide
 
