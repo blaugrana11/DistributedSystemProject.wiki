@@ -110,6 +110,17 @@ This fetches the YAML from the official Ingress NGINX repository, which contains
 <img width="1414" height="334" alt="image" src="https://github.com/user-attachments/assets/10920e44-6190-495c-a496-3dcd0b8a8a0e" />
 
 
+## Cluster setup instructions
+
+This section explains how to set up the local Kubernetes cluster for our Flask + MongoDB + Varnish application.
+
+### 1. Create Namespaces
+We use three namespaces: `dev`, `test`, and `prod`. The `dev` namespace is for local testing or CI pipelines, `test` for integration-like testing with sharded MongoDB, and `prod` for production-like deployments.
+
+kubectl apply -f k8s/dev/namespaces.yaml
+
+
+
 
 ## CI/CD pipeline
 
