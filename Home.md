@@ -2,57 +2,57 @@
 The goal of this project is to build a fully distributed application deployment architecture, going from the handling of the cache to the sharding of the database.
 Here is the file architecture of the project : 
 
-<pre>
-```.
-├── Dockerfile
-├── README.md
-├── appl
-│   ├── __init__.py
-│   ├── application.py
-│   ├── requirements.txt
-│   └── tests
-│       ├── __init__.py
-│       └── test_application.py
-├── db
-├── k8s
-│   ├── dev
-│   │   ├── clusterip-application-service.yaml
-│   │   ├── deployment.yaml
-│   │   └── namespaces.yaml
-│   ├── prod
-│   │   ├── clusterip-application-service.yaml
-│   │   ├── deployment.yaml
-│   │   ├── job-dbtest-refresh.yaml
-│   │   ├── mongodb
-│   │   │   ├── mongo-configsvr.yaml
-│   │   │   ├── mongo-router.yaml
-│   │   │   └── mongo-shards.yaml
-│   │   └── varnish
-│   │       ├── varnish-configmap.yaml
-│   │       ├── varnish-deployment.yaml
-│   │       └── varnish-service.yaml
-│   ├── resources
-│   │   ├── flask-ingress-prod.yaml
-│   │   ├── flask-ingress-test.yaml
-│   │   └── flask-ingress.yaml
-│   └── test
-│       ├── clusterip-application-service.yaml
-│       ├── deployment.yaml
-│       ├── mongodb
-│       │   ├── mongo-configsvr.yaml
-│       │   ├── mongo-router.yaml
-│       │   └── mongo-shards.yaml
-│       ├── varnish
-│       │   ├── varnish-configmap.yaml
-│       │   ├── varnish-deployment.yaml
-│       │   └── varnish-service.yaml
-│       └── watcher-cronjob.yaml
-├── version.txt
-└── watcher
+
+    .
     ├── Dockerfile
-    ├── requirements.txt
-    └── watcher.py```
-<pre>
+    ├── README.md
+    ├── appl
+    │   ├── __init__.py
+    │   ├── application.py
+    │   ├── requirements.txt
+    │   └── tests
+    │       ├── __init__.py
+    │       └── test_application.py
+    ├── db
+    ├── k8s
+    │   ├── dev
+    │   │   ├── clusterip-application-service.yaml
+    │   │   ├── deployment.yaml
+    │   │   └── namespaces.yaml
+    │   ├── prod
+    │   │   ├── clusterip-application-service.yaml
+    │   │   ├── deployment.yaml
+    │   │   ├── job-dbtest-refresh.yaml
+    │   │   ├── mongodb
+    │   │   │   ├── mongo-configsvr.yaml
+    │   │   │   ├── mongo-router.yaml
+    │   │   │   └── mongo-shards.yaml
+    │   │   └── varnish
+    │   │       ├── varnish-configmap.yaml
+    │   │       ├── varnish-deployment.yaml
+    │   │       └── varnish-service.yaml
+    │   ├── resources
+    │   │   ├── flask-ingress-prod.yaml
+    │   │   ├── flask-ingress-test.yaml
+    │   │   └── flask-ingress.yaml
+    │   └── test
+    │       ├── clusterip-application-service.yaml
+    │       ├── deployment.yaml
+    │       ├── mongodb
+    │       │   ├── mongo-configsvr.yaml
+    │       │   ├── mongo-router.yaml
+    │       │   └── mongo-shards.yaml
+    │       ├── varnish
+    │       │   ├── varnish-configmap.yaml
+    │       │   ├── varnish-deployment.yaml
+    │       │   └── varnish-service.yaml
+    │       └── watcher-cronjob.yaml
+    ├── version.txt
+    └── watcher
+        ├── Dockerfile
+        ├── requirements.txt
+        └── watcher.py
+
 
 
 ## CI/CD pipeline
