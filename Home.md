@@ -157,7 +157,16 @@ Shard 1, shard 2 and shard 3 are what we call replica sets, and inside each repl
 
 We can monitor the health of our application with a dashboard. The dashboard is accessible through this link : 	http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/
 
-But first, we need to generate a token in order to access the page.
+But first, we apply the manifest with the following command line 
+
+	kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml
+
+Once this is done, we need to create an account with admin account in order access it : 
+
+	kubectl create serviceaccount admin-user -n kubernetes-dashboard
+	kubectl create clusterrolebinding admin-user-binding --clusterrole=cluster-admin --serviceaccount=kubernetes-dashboard:admin-user
+
+To access this account, a token is required. The token is created with : 
 
 	kubectl -n kubernetes-dashboard create token admin-user
 
