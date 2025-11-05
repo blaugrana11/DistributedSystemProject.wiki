@@ -117,7 +117,87 @@ This section explains how to set up the local Kubernetes cluster for our Flask +
 ### 1. Create Namespaces
 We use three namespaces: `dev`, `test`, and `prod`. The `dev` namespace is for local testing or CI pipelines, `test` for integration-like testing with sharded MongoDB, and `prod` for production-like deployments.
 
-kubectl apply -f k8s/dev/namespaces.yaml
+    kubectl apply -f k8s/dev/namespaces.yaml
+
+
+### 2. Deploy the Application
+
+#### 1. Flask App: Each namespace has its own deployment and service. For example, in dev:
+
+	kubectl apply -f k8s/dev/deployment.yaml
+
+
+	kubectl apply -f k8s/dev/clusterip-application-service.yaml
+
+
+- deployment.yaml deploys the Flask pods.
+- clusterip-application-service.yaml exposes the service via ClusterIP.
+
+#### 2. MongoDB Sharded Cluster (for test and prod):
+Deploy Config Server (StatefulSet) + Headless Service:
+
+	kubectl apply -f k8s/test/mongodb/mongo-configsvr.yaml
+
+
+Deploy Mongos Routers + ClusterIP service:
+
+
+	kubectl apply -f k8s/test/mongodb/mongo-router.yaml
+
+
+Deploy Shards (3 shards × 3 replicas) + Headless Services:
+
+
+	kubectl apply -f k8s/test/mongodb/mongo-shards.yaml
+
+
+#### 3.Varnish Cache:
+
+
+	kubectl apply -f k8s/test/varnish/varnish-deployment.yaml
+
+
+	kubectl apply -f k8s/test/varnish/varnish-service.yaml
+
+
+	kubectl apply -f k8s/test/varnish/varnish-configmap.yaml
+
+
+#### 4.Watcher CronJob (for test only):
+
+
+	kubectl apply -f k8s/test/watcher-cronjob.yaml
+
+
+This cronjob pulls the latest Docker image from Docker Hub at regular intervals (2min).
+
+
+### 3. Deploy Ingress Controller
+
+For local setup, we deployed the NGINX Ingress Controller with the following command:
+
+	kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.1.3/deploy/static/provider/baremetal/deploy.yaml
+
+
+This creates the ingress with its own namespace and you have now to edit the etc/hosts file and add those lines.
+
+
+
+The same procedure must be followed for the production environment, except that a different manifest must also be applied to refresh the test database with the production database using the following command:
+
+
+	kubectl apply -f k8s/prod/job-dbtest-refresh.yaml
+
+It's a job, so it only runs once. If you want to run the job again, you can use these commands.
+
+	
+	kubectl delete job refresh-testdb-job -n prod
+
+
+	kubectl apply -f job-dbtest-refresh.yaml
+
+
+
 
 
 
