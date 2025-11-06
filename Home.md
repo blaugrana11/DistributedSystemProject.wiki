@@ -251,6 +251,7 @@ For local setup, we deployed the NGINX Ingress Controller with the following com
 
 This creates the ingress with its own namespace and you have now to edit the etc/hosts file and add those lines.
 
+<img width="264" height="89" alt="Capture d’écran 2025-11-06 à 18 39 06" src="https://github.com/user-attachments/assets/1c9b007f-a425-4f76-be2c-7fd49dba6a83" />
 
 
 The same procedure must be followed for the production environment, except that a different manifest must also be applied to refresh the test database with the production database using the following command:
